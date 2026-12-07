@@ -1,0 +1,37 @@
+{{ template "header.html" . }}
+
+<main class="container">
+    <h1>Recherche de personnages</h1>
+
+    <!-- Formulaire de recherche (GET) -->
+    <form action="/search" method="GET" class="search-form">
+        <input type="text" name="query" value="{{ .Query }}" placeholder="Rechercher par nom, élément..." required>
+        <button type="submit" class="btn-primary">Rechercher</button>
+    </form>
+
+    <!-- Affichage des résultats -->
+    <div class="search-results">
+        {{ if .Query }}
+            <h2>Résultats pour : "{{ .Query }}"</h2>
+            {{ if .Characters }}
+                <div class="cards-grid">
+                    {{ range .Characters }}
+                    <article class="character-card">
+                        <img src="https://enka.network/ui/{{ .Images.FilenameIcon }}.png" alt="{{ .Name }}">
+                        <h3>{{ .Name }}</h3>
+                        <p>Élément : {{ .ElementText }}</p>
+                        <p>Arme : {{ .WeaponText }}</p>
+                        <a href="/details?name={{ .Name | urlquery }}" class="btn-details">Voir les détails</a>
+                    </article>
+                    {{ end }}
+                </div>
+            {{ else }}
+                <p class="no-results">Aucun personnage ne correspond à votre recherche.</p>
+            {{ end }}
+        {{ else }}
+            <p>Veuillez entrer un terme de recherche ci-dessus.</p>
+        {{ end }}
+    </div>
+</main>
+
+{{ template "footer.html" . }}

@@ -6,11 +6,18 @@ Un site web qui exploite une API pour récupérer des données dans l’objectif
 
 emploi du temps : 
 Semaine 1 : Exploration, Conception et Socle Go 
-Lundi 7 décembre (20 min) :Création du dépôt Git, initialisation du module Go (go mod init datadex) et mise en place du fichier .gitignore.
-
-Mardi 8 décembre (20 min) :Test des endpoints de l'API Genshin dans ton navigateur (ou Postman) et validation du choix de l'API.
 
 Mercredi 9 décembre (20 min) :Conception : liste tes routes et esquisse la structure des pages (accueil, collection, détails, etc.).
+:
+GET/Affiche la page d'accueil (univers du jeu, présentation).   
+GET/collectionAffiche la page collection (liste des personnages/armes, pagination, filtres).   
+GET/detailsAffiche la page ressource détaillée d'un élément (ex: /details?name=hutao).   
+GET/searchAffiche la page recherche et ses résultats selon la requête de l'utilisateur.   
+GET/favoritesAffiche la page favoris (liste lue depuis favorites.json).   
+GET/aboutAffiche la page à-propos (documentation, FAQ et retours d'expérience).   
+POST/favorites/addRoute interne pour ajouter une ressource aux favoris (redirige vers la page précédente).
+POST/favorites/removeRoute interne pour supprimer une ressource des favoris.   
+
 Jeudi 10 décembre (20 min) :Socle Go : création de main.go, configuration du serveur HTTP et mise en place des layouts communs (header.html et footer.html).
 Vendredi 11 décembre (20 min) :Connexion API : écriture du client HTTP en Go (client.go) pour récupérer les données JSON et intégration d'une gestion basique des erreurs (API hors ligne).
 

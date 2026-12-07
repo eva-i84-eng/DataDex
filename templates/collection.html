@@ -1,0 +1,37 @@
+{{ template "header.html" . }}
+
+<main class="container">
+    <h1>Collection des Personnages</h1>
+
+    <div class="filters-bar">
+        <p><em>Les filtres et la pagination en Go seront intégrés ici prochainement.</em></p>
+    </div>
+
+    <div class="cards-grid">
+        <!-- C'est cette boucle qui manquait pour afficher les personnages de l'API -->
+        {{ range . }}
+        <article class="character-card">
+            <!-- Image officielle du personnage via son Key -->
+            <img src="https://enka.network/ui/{{ .Images.FilenameIcon }}.png" alt="{{ .Name }}" onerror="this.src='https://via.placeholder.com/150'">
+            
+            <h3>{{ .Name }}</h3>
+            <p><strong>Élément :</strong> {{ .ElementText }}</p>
+            <p><strong>Arme :</strong> {{ .WeaponText }}</p>
+            <p><strong>Rareté :</strong> ⭐ {{ .Rarity }}</p>
+
+            <div class="card-actions">
+                <!-- Lien vers la page de détails -->
+                <a href="/details?name={{ .Name | urlquery }}" class="btn-details">Détails</a>
+
+                <!-- Formulaire pour ajouter aux favoris -->
+                <form action="/favorites/add" method="POST" style="display:inline;">
+                    <input type="hidden" name="name" value="{{ .Name }}">
+                    <button type="submit" class="btn-primary">⭐ Favoris</button>
+                </form>
+            </div>
+        </article>
+        {{ end }}
+    </div>
+</main>
+
+{{ template "footer.html" . }}

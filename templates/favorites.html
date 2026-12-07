@@ -1,0 +1,35 @@
+{{ template "header.html" . }}
+
+<main class="container">
+    <h1>Mes Favoris ⭐</h1>
+
+    {{ if . }}
+        <div class="cards-grid">
+            {{ range . }}
+            <article class="character-card">
+                <img src="https://enka.network/ui/{{ .Images.FilenameIcon }}.png" alt="{{ .Name }}">
+                <h3>{{ .Name }}</h3>
+                <p>Élément : {{ .ElementText }}</p>
+                <p>Arme : {{ .WeaponText }}</p>
+                
+                <div class="card-actions">
+                    <a href="/details?name={{ .Name | urlquery }}" class="btn-details">Détails</a>
+                    
+                    <!-- Formulaire pour supprimer des favoris (POST) -->
+                    <form action="/favorites/remove" method="POST" style="display:inline;">
+                        <input type="hidden" name="name" value="{{ .Name }}">
+                        <button type="submit" class="btn-danger">Retirer</button>
+                    </form>
+                </div>
+            </article>
+            {{ end }}
+        </div>
+    {{ else }}
+        <div class="empty-state">
+            <p>Vous n'avez aucun personnage dans vos favoris pour le moment.</p>
+            <a href="/collection" class="btn-primary">Explorer la collection</a>
+        </div>
+    {{ end }}
+</main>
+
+{{ template "footer.html" . }}

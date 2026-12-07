@@ -1,0 +1,37 @@
+{{ template "header.html" . }}
+
+<main class="container about-container">
+    <h1>À propos de DataDex</h1>
+    <p>DataDex est une application web développée en Go permettant d'explorer l'univers et les personnages du jeu Genshin Impact grâce à l'API publique GenshinDB et aux illustrations officielles d'Enka Network.</p>
+
+    <section class="about-section">
+        <h2>📚 Documentation technique</h2>
+        <ul>
+            <li><strong>Architecture :</strong> Application en Go pur, utilisant le package natif <code>net/http</code> et <code>html/template</code>.</li>
+            <li><strong>Persistance :</strong> Sauvegarde des favoris dans un fichier local <code>favorites.json</code>.</li>
+            <li><strong>Design :</strong> Interface responsive avec un thème inspiré de Teyvat.</li>
+        </ul>
+    </section>
+
+    <section class="about-section">
+        <h2>❓ FAQ & Retours d'expérience</h2>
+        
+        <div class="faq-item">
+            <h3>Quelle a été la principale difficulté rencontrée ?</h3>
+            <p>La gestion des dossier et des fichiers ; comment organiser ce projet sans se perdre entre html, go ou même entre les différentes pages html.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Quelle est votre plus grande fierté ?</h3>
+            <p>Avoir réussi à structurer proprement le code en séparant les handlers, les models et les templates.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Quels sont les principaux apprentissages de ce projet ?</h3>
+            <p>Une meilleure maîtrise du langage Go, son lien avec le HTML et le CSS, ainsi que la gestion des requêtes HTTP et du JSON.</p>
+        </div>
+    </section>
+</main>
+
+{{ template "footer.html" . }}
+

@@ -1,0 +1,27 @@
+{{ template "header.html" . }}
+
+<main class="container details-container">
+    <div class="details-card">
+        <!-- Image grand format via le CDN Enka Network -->
+        <div class="details-image">
+            <img src="https://enka.network/ui/{{ .Images.FilenameIcon }}.png" alt="{{ .Name }}">
+        </div>
+
+        <div class="details-info">
+            <h1>{{ .Name }}</h1>
+            <p><strong>Élément :</strong> {{ .ElementText }}</p>
+            <p><strong>Type d'arme :</strong> {{ .WeaponText }}</p>
+            <p><strong>Rareté :</strong> {{ .Rarity }} ⭐</p>
+
+            <!-- Formulaire pour ajouter aux favoris (FT4) -->
+            <form action="/favorites/add" method="POST" class="favorite-form">
+                <input type="hidden" name="name" value="{{ .Name }}">
+                <button type="submit" class="btn-primary">Ajouter aux favoris ⭐</button>
+            </form>
+
+            <p><a href="/collection" class="back-link">← Retour à la collection</a></p>
+        </div>
+    </div>
+</main>
+
+{{ template "footer.html" . }}
