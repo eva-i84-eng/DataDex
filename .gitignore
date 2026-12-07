@@ -1,0 +1,19 @@
+# Fichiers binaires et exécutables compilés par Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+dist/
+
+# Fichiers de données locales (Persistance des favoris)
+favorites.json
+
+# Fichiers de dépendances ou de cache de l'IDE (VS Code)
+.vscode/
+.idea/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
